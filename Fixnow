@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixNow Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <img src="logo.png" alt="FixNow Logo" class="logo">
+      <h1>FixNow <span>Pro</span></h1>
+    </div>
+    <input type="text" id="searchInput" placeholder="O que você precisa hoje?" onkeyup="filterServices()">
+  </header>
+
+  <main id="serviceList">
+    <section class="category-card" data-name="pedreiro">
+      <div class="category-header pedreiro-bg">
+        <i class="fas fa-hammer"></i>
+        <span>Pedreiro</span>
+      </div>
+      <div class="contact-list">
+        <a href="https://wa.me/5519994232380?text=Olá%20Ronald,%20vi%20seu%20contato%20no%20FixNow" class="contact-item">
+          <div class="info">
+            <strong>Ronald</strong>
+            <p>(19) 99423-2380</p>
+          </div>
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="category-card" data-name="encanador">
+      <div class="category-header encanador-bg">
+        <i class="fas fa-faucet"></i>
+        <span>Encanador</span>
+      </div>
+      <div class="contact-list">
+        <a href="https://wa.me/5519978021699?text=Olá%20Bruno,%20vi%20seu%20contato%20no%20FixNow" class="contact-item">
+          <div class="info">
+            <strong>Bruno</strong>
+            <p>(19) 97802-1699</p>
+          </div>
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="category-card" data-name="eletricista">
+      <div class="category-header eletricista-bg">
+        <i class="fas fa-bolt"></i>
+        <span>Eletricista</span>
+      </div>
+      <div class="contact-list">
+        <a href="https://wa.me/5519953284618?text=Olá%20João,%20vi%20seu%20contato%20no%20FixNow" class="contact-item">
+          <div class="info">
+            <strong>João Pedro</strong>
+            <p>(19) 95328-4618</p>
+          </div>
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="about">
+    <p>FixNow — por <strong>João Pedro Mello</strong></p>
+    <p>© <span id="ano"></span> - Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>
+:root {
+  --primary: #1976d2;
+  --bg: #f8f9fa;
+  --card-bg: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: #333;
+  padding-bottom: 50px;
+}
+
+header {
+  background: var(--primary);
+  color: #fff;
+  padding: 25px 20px;
+  border-radius: 0 0 25px 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.logo { width: 45px; border-radius: 12px; }
+
+h1 { margin: 0; font-size: 24px; }
+h1 span { font-weight: 300; opacity: 0.8; }
+
+#searchInput {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.category-card {
+  width: 90%;
+  margin: 20px auto;
+  background: var(--card-bg);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+.category-header {
+  padding: 12px 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.pedreiro-bg { background: #f9a825; }
+.encanador-bg { background: #00bcd4; }
+.eletricista-bg { background: #ff5722; }
+
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid #eee;
+}
+
+.contact-item:last-child { border-bottom: none; }
+
+.contact-item strong { display: block; font-size: 18px; }
+
+.contact-item p { margin: 0; color: #777; font-size: 14px; }
+
+.contact-item i { color: #25d366; font-size: 24px; }
+
+.about {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  margin-top: 30px;
+}
+function filterServices() {
+  const input = document.getElementById('searchInput').value.toLowerCase();
+  const cards = document.querySelectorAll('.category-card');
+
+  cards.forEach(card => {
+    const name = card.getAttribute('data-name');
+    if (name.includes(input)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+
